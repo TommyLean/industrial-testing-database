@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bench
+      POSTGRES_PASSWORD: ${BENCH_PASSWORD:?Set BENCH_PASSWORD for the local demo}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - bench_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bench"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  bench_data:
